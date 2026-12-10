@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apartment Planner · See your home in 3D before you move in</title>
+<meta name="description" content="Upload any floor plan, apartment or house. We read the walls, doors, windows and stairs, then you furnish it and walk through it in 3D.">
+<link rel="icon" href="icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap">
+<style>
+/* VOICE: calm, confident, like a good architect's studio
+   IDEA: the gallery wall: white space, black type, the work speaks
+   PICTURE: real renders of the two-storey demo house
+   COLOUR and TYPE: white, near-black #0d0d0d, greys only; Inter Tight headings, Inter body
+   LAYOUT: sticky nav, split hero, steps, demo cards, flooring strip, features, support, footer */
+:root{color-scheme:light;--ink:#0d0d0d;--mute:#6b6b6b;--line:#e8e8e6;--soft:#f6f6f5;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.in{max-width:1200px;margin:0 auto;padding:0 max(4vw,20px)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
+p{text-wrap:pretty}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:600 15.5px Inter,sans-serif;text-decoration:none;border:1.5px solid var(--ink);transition:background .2s,color .2s,transform .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn.pri{background:var(--ink);color:#fff;box-shadow:0 10px 30px -14px rgba(0,0,0,.6)}.btn.pri:hover{background:#262626;box-shadow:0 16px 36px -14px rgba(0,0,0,.6)}
+.btn.out{background:#fff;color:var(--ink)}.btn.out:hover{background:var(--ink);color:#fff}
+.btn svg{flex:none}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.sc{border-bottom-color:var(--line)}
+.nav .in{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 18px "Inter Tight",sans-serif;letter-spacing:-.02em}
+.logo .mk{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
+.links{margin-left:auto;display:flex;align-items:center;gap:26px}
+.links>a:not(.btn){text-decoration:none;font-size:14.5px;color:#3d3d3d;position:relative}
+.links>a:not(.btn)::after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.links>a:not(.btn):hover::after{transform:scaleX(1)}
+.nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+.coffee svg{transition:transform .3s}.coffee:hover svg{transform:rotate(-12deg)}
+/* hero */
+.hero{padding:64px 0 40px}
+.hgrid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.02em;color:#3d3d3d;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 8px;margin-bottom:22px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--ink);font-style:normal}
+.hero h1{font-size:clamp(42px,5.6vw,72px)}
+.hero h1 span{color:#9a9a9a}
+.lede{font-size:19px;color:#4a4a4a;max-width:520px;margin:22px 0 32px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.trust{margin-top:28px;display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.trust span{display:inline-flex;align-items:center;gap:7px}
+.stage{position:relative}
+.frame{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--soft);box-shadow:0 50px 100px -40px rgba(0,0,0,.35)}
+.frame img{width:100%;aspect-ratio:16/11;object-fit:cover}
+.chip{position:absolute;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13.5px;font-weight:600;box-shadow:0 14px 34px -16px rgba(0,0,0,.35);animation:float 6s ease-in-out infinite}
+.chip small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.chip .dot{width:30px;height:30px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+.c1{left:-26px;top:16%}.c2{right:-18px;bottom:14%;animation-delay:-3s}
+.inset{position:absolute;right:-22px;top:-26px;width:38%;border-radius:14px;overflow:hidden;border:4px solid #fff;box-shadow:0 24px 50px -22px rgba(0,0,0,.45);animation:float 7s ease-in-out infinite;animation-delay:-1.5s}
+.inset img{aspect-ratio:4/3;object-fit:cover;width:100%}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+/* sections */
+section.band{padding:110px 0}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8a8a8a;margin-bottom:14px}
+.band h2{font-size:clamp(34px,4vw,52px);max-width:780px}
+.sub{color:#555;font-size:18px;max-width:620px;margin:16px 0 0}
+.soft{background:var(--soft)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:52px}
+.step{border:1px solid var(--line);border-radius:20px;padding:28px;background:#fff;transition:transform .3s,box-shadow .3s}
+.step:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(0,0,0,.3)}
+.step .n{font:600 13px Inter,sans-serif;color:#9a9a9a;margin-bottom:28px;display:flex;justify-content:space-between;align-items:center}
+.step .ic{width:46px;height:46px;border-radius:13px;background:var(--ink);color:#fff;display:grid;place-items:center}
+.step h3{font-size:24px;margin-bottom:8px}.step p{margin:0;color:#555;font-size:15.5px}
+/* demos */
+.demos{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;margin-top:52px}
+.demo{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;display:flex;flex-direction:column;text-decoration:none;transition:transform .35s,box-shadow .35s}
+.demo:hover{transform:translateY(-4px);box-shadow:0 30px 60px -34px rgba(0,0,0,.4)}
+.demo .pic{overflow:hidden;background:var(--soft)}.demo .pic img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.demo:hover .pic img{transform:scale(1.04)}
+.demo .tx{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.demo h3{font-size:26px}.demo p{margin:0;color:#555;font-size:15.5px;flex:1}
+.demo .go{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;margin-top:6px}
+.demo .go svg{transition:transform .25s}.demo:hover .go svg{transform:translateX(4px)}
+.badge{position:absolute;left:16px;top:16px;background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;box-shadow:0 6px 18px -8px rgba(0,0,0,.35)}
+.dcol{display:grid;gap:22px}
+.demos>.demo .pic{flex:1;min-height:320px;position:relative}.demos>.demo .pic img{position:absolute;inset:0;height:100%;aspect-ratio:auto}.demos>.demo .tx{flex:0 0 auto}
+.dcol .demo .pic img{aspect-ratio:16/8}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.gallery figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);position:relative}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.gallery figure:hover img{transform:scale(1.05)}
+.gallery figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600}
+/* flooring */
+.floors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:46px}
+.fl{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;transition:transform .3s,box-shadow .3s}
+.fl:hover{transform:translateY(-4px);box-shadow:0 22px 44px -28px rgba(0,0,0,.35)}
+.fl canvas{display:block;width:100%;aspect-ratio:1}.fl b{display:block;padding:12px 14px 2px;font-size:14.5px}.fl small{display:block;padding:0 14px 14px;color:var(--mute);font-size:13px}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+/* features */
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:52px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.ft{padding:30px 28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .3s}
+.ft:hover{background:var(--soft)}
+.ft svg{margin-bottom:18px}.ft h3{font-size:20px;margin-bottom:6px;letter-spacing:-.02em}.ft p{margin:0;color:#555;font-size:15px}
+/* files that work */
+.good{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
+.good div{border:1px solid var(--line);border-radius:18px;padding:24px 26px;background:#fff}.good h3{font-size:19px;margin-bottom:10px}
+.good ul{margin:0;padding:0;list-style:none;color:#444;font-size:15.5px}.good li{padding:7px 0 7px 26px;position:relative;border-top:1px solid var(--line)}.good li:first-child{border-top:0}
+.good li::before{content:'';position:absolute;left:2px;top:14px;width:12px;height:2px;background:var(--ink)}.good .y li::before{width:7px;height:12px;top:9px;left:4px;background:none;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+/* support */
+.support{padding:90px 0}
+.sbox{border-radius:28px;background:var(--ink);color:#fff;padding:56px;display:flex;align-items:center;gap:40px;flex-wrap:wrap;position:relative;overflow:hidden}
+.sbox::after{content:'';position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;border:1px solid rgba(255,255,255,.12);box-shadow:0 0 0 60px rgba(255,255,255,.03),0 0 0 120px rgba(255,255,255,.02)}
+.sbox h2{font-size:clamp(30px,3.4vw,44px);margin-bottom:10px}.sbox p{margin:0;color:#bdbdbd;max-width:560px}
+.sbox .tx{flex:1;min-width:280px;position:relative;z-index:1}
+.sbox .btn{background:#fff;color:var(--ink);border-color:#fff;position:relative;z-index:1}.sbox .btn:hover{background:#ececec}
+/* closing + footer */
+.closing{text-align:center;padding:40px 0 110px}.closing h2{font-size:clamp(36px,4.6vw,60px);margin:0 auto 18px}.closing p{color:#555;max-width:560px;margin:0 auto 30px;font-size:18px}.closing .ctas{justify-content:center}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:14px}
+footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center}footer a{color:var(--ink);text-decoration:none}footer a:hover{text-decoration:underline}
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.rv.on{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+@media(max-width:980px){.hgrid,.demos{grid-template-columns:minmax(0,1fr)}.steps,.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.floors{grid-template-columns:repeat(3,minmax(0,1fr))}.links>a:not(.btn){display:none}.c1{left:8px}.c2{right:8px}.inset{right:8px}}
+@media(max-width:620px){.hero{padding-top:36px}.steps,.feats,.good,.gallery{grid-template-columns:minmax(0,1fr)}.floors{grid-template-columns:repeat(2,minmax(0,1fr))}section.band{padding:72px 0}.sbox{padding:34px 26px}.nav .btn.out span{display:none}.inset{display:none}.chip{font-size:12.5px;padding:8px 11px}.lede{font-size:17.5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+<script src="bmc.js"></script>
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="in">
+    <a class="logo" href="index.html"><span class="mk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg></span>Apartment Planner</a>
+    <nav class="links" aria-label="Main">
+      <a href="#how">How it works</a><a href="#demos">Demos</a><a href="#flooring">Flooring</a><a href="#features">Features</a>
+      <a class="btn out coffee" data-bmc href="https://buymeacoffee.com/" target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg><span>Buy me a coffee</span></a>
+      <a class="btn pri" href="app.html">Open planner</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="in hgrid">
+    <div>
+      <div class="eyebrow rv"><i></i>Apartments and multi-storey houses</div>
+      <h1 class="rv d1">See your home in 3D <span>before you move in.</span></h1>
+      <p class="lede rv d2">Upload any floor plan as an image or PDF. We read the walls, doors, windows and stairs, you pick the flooring and furniture, then you walk through every room.</p>
+      <div class="ctas rv d3">
+        <a class="btn pri" href="app.html#upload"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>Upload a floor plan</a>
+        <a class="btn out" href="app.html?demo=house">Explore the demo house</a>
+      </div>
+      <div class="trust rv d4">
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Free, no account</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Works on phone and computer</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Your plan stays on your device</span>
+      </div>
+    </div>
+    <div class="stage rv d2">
+      <div class="frame"><img src="img/house-3d.jpg" alt="Cut-away 3D model of a furnished two-storey house with a staircase between the floors"></div>
+      <div class="inset"><img src="img/walk-living.jpg" alt="Walking through the living room in 3D: sofa, armchairs, coffee table and big windows"></div>
+      <div class="chip c1"><span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h5v-5h5v-5h5V6h3"/></svg></span><span>Stairs connected<small>Main floor ↔ second floor</small></span></div>
+      <div class="chip c2"><span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg></span><span>Plan read<small>8 rooms · 6 doors · 13 windows</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="how">
+  <div class="in">
+    <div class="kicker rv">How it works</div>
+    <h2 class="rv d1">From a floor plan to a walk-through in about a minute.</h2>
+    <div class="steps">
+      <article class="step rv d1"><div class="n">01<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span></div><h3>Upload your plan</h3><p>A screenshot from a listing, a photo of a printed plan, or a PDF. One floor per page works too.</p></article>
+      <article class="step rv d2"><div class="n">02<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h9V3M12 12v9"/></svg></span></div><h3>Check what we read</h3><p>We show the floors, rooms, doors and windows we found, and tell you plainly about anything we couldn't read. Then pick your flooring.</p></article>
+      <article class="step rv d3"><div class="n">03<span class="ic"><svg width="22" height="22" viewBox="0 0 16 20" aria-hidden="true"><circle cx="8" cy="4" r="3.3" fill="currentColor"/><path d="M3.2 19.5V12c0-2.6 2-4.6 4.8-4.6s4.8 2 4.8 4.6v7.5Z" fill="currentColor"/></svg></span></div><h3>Furnish and walk in</h3><p>Drag in furniture and curtains, then step inside. Climb the stairs, open doors, and see how the light falls.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="demos">
+  <div class="in">
+    <div class="kicker rv">Demos</div>
+    <h2 class="rv d1">Walk through a finished home.</h2>
+    <p class="sub rv d2">Open a demo, turn it around as a 3D model, then press Walk in 3D. In the house, the stairs take you up to the bedrooms.</p>
+    <div class="demos">
+      <a class="demo rv d1" href="app.html?demo=house"><span class="badge">New · 2 storeys</span><div class="pic"><img src="img/house-main3d.jpg" alt="The demo house main floor as a 3D model: living room, staircase, dining room and kitchen"></div>
+        <div class="tx"><h3>Two-storey house</h3><p>Open-plan main floor, three bedrooms upstairs, and a real staircase with an opening and railing in the floor above. Light oak floors, marble bathrooms, curtains on every window.</p><span class="go">Explore in 3D <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+      <div class="dcol">
+        <a class="demo rv d2" href="app.html?demo=example"><div class="pic"><img src="img/apt-3d.jpg" alt="A furnished two-bedroom apartment as a 3D model"></div>
+          <div class="tx"><h3>Two-bedroom apartment</h3><p>A furnished city apartment with an ensuite, open kitchen and balcony.</p><span class="go">Explore in 3D <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+        <a class="demo rv d3" href="app.html#upload"><div class="pic"><img src="img/house-plan.jpg" alt="The demo house main floor as a furnished plan seen from above"></div>
+          <div class="tx"><h3>Try your own plan</h3><p>No plan handy? The upload screen has three sample plans to try.</p><span class="go">Upload a plan <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure class="rv d1"><img src="img/walk-dining.jpg" alt="Inside the demo house: dining table with sheer curtains" loading="lazy"><figcaption>Dining room</figcaption></figure>
+      <figure class="rv d2"><img src="img/walk-bedroom.jpg" alt="Inside the demo house: primary bedroom upstairs with velvet curtains" loading="lazy"><figcaption>Primary bedroom, upstairs</figcaption></figure>
+      <figure class="rv d3"><img src="img/walk-kitchen.jpg" alt="Inside the demo house: kitchen island with bar stools" loading="lazy"><figcaption>Kitchen</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="flooring">
+  <div class="in">
+    <div class="kicker rv">Flooring</div>
+    <h2 class="rv d1">Choose the floor before you build.</h2>
+    <p class="sub rv d2">Pick one of five finishes when your plan is read, or switch any time. It runs through every room except the bathrooms, which keep their marble tile.</p>
+    <div class="floors">
+      <div class="fl rv d1"><canvas data-k="lightoak" width="240" height="240" aria-hidden="true"></canvas><b>Light oak hardwood</b><small>Bright, Scandinavian</small></div>
+      <div class="fl rv d1"><canvas data-k="darkwood" width="240" height="240" aria-hidden="true"></canvas><b>Dark hardwood</b><small>Rich, warm walnut tones</small></div>
+      <div class="fl rv d2"><canvas data-k="natural" width="240" height="240" aria-hidden="true"></canvas><b>Natural wood</b><small>Honey-toned planks</small></div>
+      <div class="fl rv d2"><canvas data-k="greytile" width="240" height="240" aria-hidden="true"></canvas><b>Light grey tile</b><small>Large-format porcelain</small></div>
+      <div class="fl rv d3"><canvas data-k="lvp" width="240" height="240" aria-hidden="true"></canvas><b>Luxury vinyl plank</b><small>Soft greige, matte</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="in">
+    <div class="kicker rv">Features</div>
+    <h2 class="rv d1">Everything you need to picture the place.</h2>
+    <div class="feats">
+      <div class="ft rv d1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h5v-5h5v-5h5V6h3"/></svg><h3>Houses with stairs</h3><p>Every floor on the sheet is built on its own and lined up above the others, with stairs you can climb.</p></div>
+      <div class="ft rv d2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.3" stroke-linecap="round"/></svg><h3>Honest about what it reads</h3><p>If a plan is too blurry, angled or isn't a floor plan, we say so instead of building something wrong.</p></div>
+      <div class="ft rv d3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><h3>Real materials</h3><p>Wood grain, marble veins, tile grout, fabric, polished counters and soft daylight that moves with the time of day.</p></div>
+      <div class="ft rv d1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4h18M6 4v16M18 4v16M6 8c2 1 2 3 0 4M18 8c-2 1-2 3 0 4"/></svg><h3>Curtains that fit</h3><p>Pleated, grommet, sheer or roman shades. They snap to the window, and you set the length and how far open they are.</p></div>
+      <div class="ft rv d2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg><h3>3D model view</h3><p>Turn any floor, or the whole house, around like a dollhouse with the roof off.</p></div>
+      <div class="ft rv d3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2" stroke-linecap="round"/></svg><h3>Phone and computer</h3><p>Use the thumbstick on a phone or WASD on a computer. Your layout saves as you go.</p></div>
+    </div>
+    <div class="good">
+      <div class="y rv d1"><h3>Plans that read well</h3><ul><li>Listing floor plans (PNG, JPG or PDF)</li><li>Straight-on scans or screenshots</li><li>Dark walls with door swings drawn in</li><li>Several floors side by side, or one per PDF page</li></ul></div>
+      <div class="n rv d2"><h3>What we'll turn down</h3><ul><li>Photos taken at an angle</li><li>Very blurry or tiny images (under 300 px)</li><li>Hand-drawn sketches with wobbly lines</li><li>Photos of rooms rather than plans</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="support" id="support">
+  <div class="in">
+    <div class="sbox rv">
+      <div class="tx"><h2>Enjoying Apartment Planner?</h2><p>It's free and made by a student. If it helped you pick a place or plan a move, a coffee keeps it going and pays for new features.</p></div>
+      <a class="btn" data-bmc href="https://buymeacoffee.com/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>Buy me a coffee</a>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="in">
+    <h2 class="rv">Your next home is one upload away.</h2>
+    <p class="rv d1">Bring the floor plan from the listing. We'll do the rest.</p>
+    <div class="ctas rv d2"><a class="btn pri" href="app.html#upload">Upload a floor plan</a><a class="btn out" href="app.html?demo=house">Explore the demo house</a></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="in"><span>© Apartment Planner · Made in Guelph</span><span><a href="app.html">Open the planner</a> · <a href="#support">Support the project</a></span></div></footer>
+
+<script>
+/* Buy Me a Coffee link from bmc.js */
+(function(){let u=window.BMC_URL||'https://buymeacoffee.com/';if(/YOUR-USERNAME/.test(u))u='https://buymeacoffee.com/';document.querySelectorAll('[data-bmc]').forEach(a=>{a.href=u})})();
+/* nav border once scrolled; reveal sections as they come into view */
+{const n=document.getElementById('nav');const f=()=>n.classList.toggle('sc',scrollY>8);addEventListener('scroll',f,{passive:true});f()}
+{const els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('on'))}else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}}
+/* flooring previews, drawn the same way as in the planner */
+{const FIN={lightoak:{c:'#d2ad7c',m:1,plank:1},darkwood:{c:'#5b3b25',m:1,plank:1},natural:{c:'#b8834f',m:1,plank:1},greytile:{c:'#cfd0cf',m:13},lvp:{c:'#b3a58f',m:12,plank:1}};
+  document.querySelectorAll('canvas[data-k]').forEach(cv=>{const k=cv.dataset.k,F=FIN[k],x=cv.getContext('2d'),W=cv.width,H=cv.height,rgb=[1,3,5].map(i=>parseInt(F.c.slice(i,i+2),16));let sd=k.length*977+13;const rn=()=>(sd=(sd*9301+49297)%233280)/233280;
+    const sh=(f,a=1)=>`rgba(${rgb.map(v=>Math.max(0,Math.min(255,Math.round(v*f)))).join(',')},${a})`;x.fillStyle=sh(1);x.fillRect(0,0,W,H);
+    if(F.plank){const pw=F.m===12?W/4:W/5;for(let px=0;px<W;px+=pw){let y=-rn()*H;while(y<H){const L=H*(.6+rn()*.8);x.fillStyle=sh(.84+rn()*.26);x.fillRect(px+1,y+1,pw-2,L-2);
+        x.strokeStyle=sh(.7,.3);x.lineWidth=1.4;for(let g=0;g<(F.m===12?3:7);g++){const gx=px+5+rn()*(pw-10);x.beginPath();x.moveTo(gx,y+2);x.bezierCurveTo(gx+5,y+L*.3,gx-5,y+L*.6,gx+2,y+L-2);x.stroke()}y+=L}}
+      x.fillStyle=sh(.55,.55);for(let px=0;px<W;px+=pw)x.fillRect(px,0,1.5,H)}
+    else{const t=W/2;for(let a=0;a<W;a+=t)for(let b=0;b<H;b+=t){x.fillStyle=sh(.95+rn()*.07);x.fillRect(a+1.5,b+1.5,t-3,t-3)}for(let i=0;i<900;i++){x.fillStyle=sh(.9+rn()*.15,.35);x.fillRect(rn()*W,rn()*H,1.2,1.2)}}})}
+</script>
+</body>
+</html>
